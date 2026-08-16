@@ -77,7 +77,7 @@ func parseRow(row []string, idx map[string]int) (metrics.Record, error) {
 	}
 	good, err := strconv.Atoi(get("good"))
 	if err != nil {
-		good = 0
+		return metrics.Record{}, fmt.Errorf("invalid good %q", get("good"))
 	}
 	return metrics.Record{
 		PlannedTime: planned,
